@@ -1,42 +1,42 @@
 # BlindSpot ♟️
 
-Treinador de xadrez com IA que encontra **os erros que você repete** e transforma cada um em treino.
+An AI chess coach that finds **the mistakes you keep repeating** and turns each one into training.
 
-> **Regra central:** o Stockfish calcula, a IA apenas explica.
+> **Core rule:** Stockfish calculates, the AI only explains.
 
-**Status:** fundação em especificação. Ainda não há código.
+**Status:** specifying the foundation. There is no code yet.
 
-## Versões
+## Versions
 
-1. Importar partidas, analisar com o Stockfish e listar os maiores erros.
-2. Encontrar pontos cegos e explicar cada erro.
-3. Interface web com puzzles e chat.
+1. Import games, analyze them with Stockfish and list the biggest mistakes.
+2. Find blind spots and explain each mistake.
+3. Web interface with puzzles and chat.
 
-## Stack planejada
+## Planned stack
 
 TypeScript · Node 24 · Fastify · PostgreSQL · Neo4j · LangGraph.js · React
 
-## Desenvolvimento orientado a especificações
+## Spec-driven development
 
-Nenhum código sem uma spec aprovada.
+No code without an approved spec.
 
 ```text
-spec.md  →  plan.md  →  tasks.md  →  testes  →  código  →  verificação
-o quê       como        passos
+spec.md  →  plan.md  →  tasks.md  →  tests  →  code  →  verification
+what        how         steps
 ```
 
-Cada passagem para a próxima etapa precisa de aprovação. As regras estão na [constituição](specs/constitution.md).
+Each step needs approval before the next one starts. The rules are in the [constitution](specs/constitution.md).
 
-## Documentos
+## Documents
 
-| Documento | Conteúdo |
+| Document | Content |
 |---|---|
-| [Constituição](specs/constitution.md) | Princípios que toda spec respeita |
-| [Produto](specs/product.md) | Objetivo, escopo, regras e cenários |
+| [Constitution](specs/constitution.md) | Principles every spec follows |
+| [Product](specs/product.md) | Goal, scope, rules and scenarios |
 | [Roadmap](specs/roadmap.md) | Kanban |
-| [001 · Fundação](specs/001-foundation/spec.md) | Primeira spec |
-| [Arquitetura](docs/architecture.md) | Camadas, padrões, dados e testes |
-| [Design system](docs/design-system.md) | Cores, tipografia e componentes |
-| [Decisões](docs/decisions/README.md) | O que foi escolhido e por quê |
+| [001 · Foundation](specs/001-foundation/spec.md) | First spec |
+| [Architecture](docs/architecture.md) | Layers, patterns, data and tests |
+| [Design system](docs/design-system.md) | Colors, typography and components |
+| [Decisions](docs/decisions/README.md) | What was chosen and why |
 
-Desenvolvido com Claude Code, com especificação, revisão e verificação humanas.
+Built with Claude Code, with human specification, review and verification.

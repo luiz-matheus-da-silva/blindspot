@@ -1,32 +1,32 @@
-# 001 · Fundação
+# 001 · Foundation
 
-> **Status:** rascunho, aguardando aprovação. Cartão: PC-02.
+> **Status:** draft, waiting for approval. Card: PC-02.
 
-## Problema
+## Problem
 
-Antes da primeira regra de negócio, o projeto precisa de um lugar onde ela possa ser escrita, testada e protegida de dependências erradas.
+Before the first business rule, the project needs a place where it can be written, tested and protected from wrong dependencies.
 
-## Resultado esperado
+## Expected result
 
-Quem clona o repositório instala as dependências e roda todas as verificações com poucos comandos.
+Anyone who clones the repository installs the dependencies and runs all checks with a few commands.
 
-## Critérios de aceite
+## Acceptance criteria
 
-| # | Dado | Quando | Então |
+| # | Given | When | Then |
 |---|---|---|---|
-| AC-1 | um clone novo com Node 24 | instalo as dependências | termina sem erro |
-| AC-2 | o projeto instalado | rodo a verificação | tipos, lint e testes rodam com um único comando |
-| AC-3 | um import de `infrastructure` dentro de `domain` | rodo a verificação | falha e indica o arquivo |
-| AC-4 | o Docker ligado | subo a infraestrutura | o PostgreSQL fica saudável e só aceita conexão local |
-| AC-5 | uma variável obrigatória ausente | a API inicia | para e diz qual variável falta |
-| AC-6 | a API iniciada | chamo `GET /health` | responde 200 |
-| AC-7 | um push no GitHub | a CI roda | executa a mesma verificação de AC-2 |
+| AC-1 | a fresh clone with Node 24 | I install the dependencies | it finishes without errors |
+| AC-2 | the installed project | I run the check | types, lint and tests run with a single command |
+| AC-3 | an import of `infrastructure` inside `domain` | I run the check | it fails and names the file |
+| AC-4 | Docker running | I start the infrastructure | PostgreSQL is healthy and accepts only local connections |
+| AC-5 | a required variable is missing | the API starts | it stops and names the variable |
+| AC-6 | the API is running | I call `GET /health` | it answers 200 |
+| AC-7 | a push to GitHub | CI runs | it runs the same check as AC-2 |
 
-## Fora desta spec
+## Out of this spec
 
-Regras de xadrez, Stockfish, Lichess, Neo4j, IA, interface web e tabelas de negócio.
+Chess rules, Stockfish, Lichess, Neo4j, AI, web interface and business tables.
 
-## Perguntas em aberto
+## Open questions
 
-1. Gerenciador de pacotes: `npm` (suposição atual) ou `pnpm`?
-2. O repositório no GitHub será público desde já? AC-7 depende dele.
+1. Package manager: `npm` (current assumption) or `pnpm`?
+2. Will the GitHub repository be public from the start? AC-7 depends on it.

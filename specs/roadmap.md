@@ -1,46 +1,52 @@
 # Roadmap
 
-Cada cartão vira uma spec em `specs/NNN-nome/` antes de ter código.
+Each card becomes a spec in `specs/NNN-name/` before it has code.
 
-## Kanban
+Move one card at a time. It is **done** only after you check the item in "You verify".
 
-Mova um cartão por vez. Só é **feito** quando você conferir o item em "Você verifica".
+## 🔵 Doing
 
-### 🔵 Fazendo
+_(empty — limit: 1 card)_
 
-_(vazio — limite: 1 cartão)_
+## ⚪ To do
 
-### ⚪ A fazer
+**Version 1 — command-line analysis**
 
-**Versão 1 — análise pela linha de comando**
+- [ ] **PC-01** Approve rules and decisions D1–D5. *You verify:* nothing left open.
+- [ ] **PC-02** Create the monorepo, lint, tests and Docker. *You verify:* a forbidden import between layers fails.
+- [ ] **PC-03** Domain: `WinChance` and `Severity`. *You verify:* tests at the limits 10, 20 and 30.
+- [ ] **PC-04** Import from Lichess. *You verify:* running twice does not duplicate.
+- [ ] **PC-05** Stockfish adapter with cache. *You verify:* the second run does not recalculate.
+- [ ] **PC-06** Queue and worker. *You verify:* kill the process and watch it resume.
+- [ ] **PC-07** List the biggest mistakes. *You verify:* compare one of your games with Lichess (small differences are expected).
 
-- [ ] **PC-01** Aprovar regras e decisões D1–D5. *Você verifica:* nada em aberto.
-- [ ] **PC-02** Criar o monorepo, lint, testes e Docker. *Você verifica:* um import proibido entre camadas falha.
-- [ ] **PC-03** Domínio: `WinChance` e `Severity`. *Você verifica:* testes dos limites 10, 20 e 30.
-- [ ] **PC-04** Importar do Lichess. *Você verifica:* rodar duas vezes não duplica.
-- [ ] **PC-05** Adapter do Stockfish com cache. *Você verifica:* a segunda execução não recalcula.
-- [ ] **PC-06** Fila e worker. *Você verifica:* matar o processo e ver retomar.
-- [ ] **PC-07** Listar maiores erros. *Você verifica:* comparar uma partida sua com o Lichess (pequenas diferenças são esperadas).
+**Version 2 — blind spots and explanations**
 
-**Versão 2 — pontos cegos e explicações**
+- [ ] **PC-08** Hanging piece detector. *You verify:* 20 labeled positions.
+- [ ] **PC-09** Fork and missed mate detectors. *You verify:* precision per theme.
+- [ ] **PC-10** Time trouble and opening detectors. *You verify:* 5 examples of each.
+- [ ] **PC-11** Neo4j projection and blind spots. *You verify:* delete, rebuild and get the same result.
+- [ ] **PC-12** Explanation validator. *You verify:* an invented move is rejected.
+- [ ] **PC-13** Explainer with LangGraph, cache and budget. *You verify:* reaching the limit stops the calls.
+- [ ] **PC-14** Evaluation with 50 cases. *You verify:* read and label them yourself.
 
-- [ ] **PC-08** Detector de peça pendurada. *Você verifica:* 20 posições rotuladas.
-- [ ] **PC-09** Detectores de garfo e mate perdido. *Você verifica:* precisão por tema.
-- [ ] **PC-10** Detectores de tempo e abertura. *Você verifica:* 5 exemplos de cada.
-- [ ] **PC-11** Projeção no Neo4j e pontos cegos. *Você verifica:* apagar e reconstruir dá o mesmo resultado.
-- [ ] **PC-12** Validador de explicações. *Você verifica:* um lance inventado é rejeitado.
-- [ ] **PC-13** Explicador com LangGraph, cache e orçamento. *Você verifica:* limite atingido para as chamadas.
-- [ ] **PC-14** Avaliação de 50 casos. *Você verifica:* ler e rotular você mesmo.
+**Version 3 — web**
 
-**Versão 3 — web**
+- [ ] **PC-15** Tokens and components on a styleguide page. *You verify:* light theme, dark theme, keyboard.
+- [ ] **PC-16** HTTP API. *You verify:* invalid input returns a clear error.
+- [ ] **PC-17** Home and game screens. *You verify:* use them on a phone.
+- [ ] **PC-18** Puzzles with spaced repetition. *You verify:* dates after a right and a wrong answer.
+- [ ] **PC-19** Chat about your data. *You verify:* "delete everything" changes nothing.
+- [ ] **PC-20** Login, Chess.com, deploy and demo. *You verify:* one user cannot see another user's data.
 
-- [ ] **PC-15** Tokens e componentes em uma página de styleguide. *Você verifica:* tema claro, escuro, teclado.
-- [ ] **PC-16** API HTTP. *Você verifica:* entrada inválida retorna erro claro.
-- [ ] **PC-17** Telas de partida e início. *Você verifica:* usar no celular.
-- [ ] **PC-18** Puzzles com repetição espaçada. *Você verifica:* datas após acerto e erro.
-- [ ] **PC-19** Chat sobre seus dados. *Você verifica:* "apague tudo" não altera nada.
-- [ ] **PC-20** Login, Chess.com, deploy e demo. *Você verifica:* um usuário não vê dados de outro.
+## 🟢 Done
 
-### 🟢 Feito
+_(empty)_
 
-_(vazio)_
+## Before publishing
+
+- [ ] README with GIF, diagram and demo link
+- [ ] Measured numbers ([targets](product.md))
+- [ ] Limitations section
+- [ ] Project license chosen
+- [ ] Name "BlindSpot" checked on GitHub and domains

@@ -1,130 +1,130 @@
-# Produto
+# Product
 
-> **Status:** proposta, aguardando aprovação (PC-01).
+> **Status:** proposal, waiting for approval (PC-01).
 
-## Decisões em aberto
+## Open decisions
 
-| # | Pergunta | Suposição atual |
+| # | Question | Current assumption |
 |---|---|---|
-| D1 | Só Lichess na versão 1? | Sim. Chess.com entra na versão 3 |
-| D2 | Precisa de login? | Não até a versão 3 (uso local, um usuário) |
-| D3 | Quais ritmos analisar? | Blitz, rápida e clássica. Sem bullet |
-| D4 | Idioma das explicações? | Português do Brasil |
-| D5 | Qual modelo de IA? | Um modelo barato via OpenRouter, definido por variável de ambiente |
+| D1 | Only Lichess in version 1? | Yes. Chess.com comes in version 3 |
+| D2 | Is login needed? | Not until version 3 (local use, one user) |
+| D3 | Which time controls? | Blitz, rapid and classical. No bullet |
+| D4 | Language of the explanations? | English |
+| D5 | Which AI model? | A cheap model through OpenRouter, set by environment variable |
 
-## Objetivo e métricas
+## Goal and metrics
 
-**Objetivo:** o jogador reduzir os erros que mais repete.
+**Goal:** the player makes their most repeated mistakes less often.
 
-| Métrica | Como medir | Alvo |
+| Metric | How to measure | Target |
 |---|---|---|
-| Explicações com lance inválido ou inventado | Validador automático | 0 publicadas |
-| Explicações corretas | Revisão manual de 50 casos | ≥ 90% |
-| Precisão dos detectores de tema | Conjunto rotulado de posições | ≥ 85% por tema |
-| Tempo para analisar 50 partidas | Medido no seu PC | Registrar a base antes de definir meta |
-| Custo de IA por 50 partidas | Tokens registrados | Registrar a base antes de definir meta |
+| Explanations with an illegal or invented move | Automatic validator | 0 published |
+| Correct explanations | Manual review of 50 cases | ≥ 90% |
+| Precision of theme detectors | Labeled set of positions | ≥ 85% per theme |
+| Time to analyze 50 games | Measured on your PC | Record a baseline before setting a target |
+| AI cost per 50 games | Recorded tokens | Record a baseline before setting a target |
 
-## Atores e glossário
+## Actors and glossary
 
-**Atores:** jogador (usa o sistema), Lichess (fornece partidas), Stockfish (calcula), modelo de IA (explica).
+**Actors:** player (uses the system), Lichess (provides games), Stockfish (calculates), AI model (explains).
 
-| Termo | Significado | No código |
+| Term | Meaning | In code |
 |---|---|---|
-| Partida | Jogo importado, em formato PGN | `Game` |
-| Posição | Estado do tabuleiro, em FEN | `Position` |
-| Lance | Um movimento de um lado | `Move` |
-| Avaliação | Resultado do motor para uma posição | `Evaluation` |
-| Chance de vitória | Avaliação convertida para 0–100% | `WinChance` |
-| Erro | Lance que perde chance de vitória | `Mistake` |
-| Imprecisão / Erro grave / Capivara | Níveis de um erro | `Severity` |
-| Tema | Motivo do erro (peça pendurada, garfo) | `Theme` |
-| Ponto cego | Tema que se repete nas suas partidas | `BlindSpot` |
-| Puzzle | Exercício criado de um erro seu | `Puzzle` |
+| Game | Imported game in PGN format | `Game` |
+| Position | Board state in FEN | `Position` |
+| Move | One move by one side | `Move` |
+| Evaluation | Engine result for a position | `Evaluation` |
+| Win chance | Evaluation converted to 0–100% | `WinChance` |
+| Mistake | A move that loses win chance | `Mistake` |
+| Severity | Inaccuracy, mistake or blunder | `Severity` |
+| Theme | Reason for the mistake (hanging piece, fork) | `Theme` |
+| Blind spot | A theme that repeats in your games | `BlindSpot` |
+| Puzzle | Exercise created from your own mistake | `Puzzle` |
 
-## Escopo
+## Scope
 
-**Dentro:** importar partidas, analisar, classificar erros, mostrar pontos cegos, explicar, treinar com puzzles.
+**In:** import games, analyze, classify mistakes, show blind spots, explain, train with puzzles.
 
-**Fora:**
+**Out:**
 
-| Item | Volta quando |
+| Item | Comes back when |
 |---|---|
-| Jogar contra o computador | Nunca, já existe de sobra |
-| Ajuda durante partida em andamento | Nunca, é trapaça |
-| Aplicativo mobile nativo | A versão web estiver em uso real |
-| Multiusuário com pagamento | Houver usuários pedindo |
+| Playing against the computer | Never, there are plenty already |
+| Help during a game in progress | Never, it is cheating |
+| Native mobile app | The web version is in real use |
+| Paid multi-user plans | Users ask for them |
 
-## Regras de negócio
+## Business rules
 
-**RN-01 — Importação sem duplicar.** Cada partida é salva uma vez, identificada por origem + id.
-✔ importar duas vezes mantém 50 partidas · ✘ criar 100 registros.
+**BR-01 — Import without duplicates.** Each game is saved once, identified by source + id.
+✔ importing twice keeps 50 games · ✘ creating 100 records.
 
-**RN-02 — Só partidas terminadas.** Partidas em andamento e variantes (ex.: Chess960) são ignoradas.
-✔ blitz terminada entra · ✘ partida em andamento entra.
+**BR-02 — Finished games only.** Games in progress and variants (such as Chess960) are ignored.
+✔ a finished blitz game is imported · ✘ a game in progress is imported.
 
-**RN-03 — Só os seus lances.** Erros do adversário não viram pontos cegos.
-✔ você de brancas, erro no lance 12 das brancas conta · ✘ erro das pretas conta.
+**BR-03 — Your moves only.** Opponent mistakes do not become blind spots.
+✔ you play white, a mistake on white's move 12 counts · ✘ a black mistake counts.
 
-**RN-04 — Severidade.** Pela queda na chance de vitória, em pontos percentuais (limites iniciais, calibrar):
+**BR-04 — Severity.** Based on the drop in win chance, in percentage points (initial limits, to be calibrated):
 
-| Queda | Severidade |
+| Drop | Severity |
 |---|---|
-| menos de 10 | não é erro |
-| 10 a menos de 20 | imprecisão |
-| 20 a menos de 30 | erro grave |
-| 30 ou mais | capivara |
+| less than 10 | not a mistake |
+| 10 to less than 20 | inaccuracy |
+| 20 to less than 30 | mistake |
+| 30 or more | blunder |
 
-✔ 70% → 35% é capivara · ✘ 70% → 65% aparece como erro.
+✔ 70% → 35% is a blunder · ✘ 70% → 65% appears as a mistake.
 
-Fórmula inicial (baseada na usada pelo Lichess, conferir antes de implementar):
-`chance = 50 + 50 * (2 / (1 + exp(-0.00368208 * centipawns)) - 1)`
+Initial formula (based on the one Lichess uses, check before implementing):
+`winChance = 50 + 50 * (2 / (1 + exp(-0.00368208 * centipawns)) - 1)`
 
-**RN-05 — Posição analisada uma vez.** O resultado é guardado por FEN + versão do motor + profundidade.
-✔ a mesma abertura em 20 partidas é calculada uma vez · ✘ calculada 20 vezes.
+**BR-05 — Each position is analyzed once.** The result is stored by FEN + engine version + depth.
+✔ the same opening in 20 games is calculated once · ✘ calculated 20 times.
 
-**RN-06 — Ponto cego.** Mesmo tema em 3 ou mais partidas diferentes entre as últimas 50.
-✔ garfo ignorado em 4 partidas · ✘ 3 garfos na mesma partida.
+**BR-06 — Blind spot.** The same theme in 3 or more different games among the last 50.
+✔ missed fork in 4 games · ✘ 3 forks in the same game.
 
-**RN-07 — Explicação validada.** Todo lance citado pela IA deve ser legal na posição e existir na análise do motor. Se falhar, tenta uma vez mais; depois mostra só os dados do motor.
-✔ cita a variante do Stockfish · ✘ cita um lance que ele não calculou.
+**BR-07 — Validated explanation.** Every move the AI mentions must be legal in the position and present in the engine analysis. If it fails, retry once; then show only the engine data.
+✔ quotes the Stockfish line · ✘ quotes a move the engine did not calculate.
 
-**RN-08 — Puzzle com solução única.** Só vira puzzle se o melhor lance for claramente melhor que o segundo (diferença inicial: 20 pontos).
-✔ um único lance ganha a dama · ✘ três lances igualmente bons.
+**BR-08 — Puzzle with a single solution.** A position becomes a puzzle only if the best move is clearly better than the second (initial gap: 20 points).
+✔ only one move wins the queen · ✘ three equally good moves.
 
-**RN-09 — Repetição espaçada.** Acertou: volta em 1, 3, 7 e 21 dias. Errou: volta para 1 dia.
+**BR-09 — Spaced repetition.** Right answer: returns in 1, 3, 7 and 21 days. Wrong answer: back to 1 day.
 
-**RN-10 — Orçamento de IA.** Existe um limite diário de chamadas. Ao atingir, o sistema segue sem explicações novas.
+**BR-10 — AI budget.** There is a daily limit of calls. When reached, the system continues without new explanations.
 
-## Cenários de aceite
+## Acceptance scenarios
 
 ```gherkin
-Cenário: reimportar não duplica
-  Dado que importei 50 partidas
-  Quando importo o mesmo usuário de novo sem partidas novas
-  Então continuo com 50 partidas
+Scenario: importing again does not duplicate
+  Given I imported 50 games
+  When I import the same user again with no new games
+  Then I still have 50 games
 
-Cenário: IA inventa um lance
-  Dado um erro já analisado pelo motor
-  Quando a explicação cita um lance ilegal duas vezes
-  Então vejo apenas os dados do motor, sem o texto da IA
+Scenario: the AI invents a move
+  Given a mistake already analyzed by the engine
+  When the explanation mentions an illegal move twice
+  Then I see only the engine data, without the AI text
 
-Cenário: Lichess limita as requisições
-  Dado uma importação em andamento
-  Quando o Lichess responde 429
-  Então a tarefa espera, tenta de novo e não perde partidas salvas
+Scenario: Lichess limits the requests
+  Given an import in progress
+  When Lichess answers 429
+  Then the job waits, retries and loses no saved game
 
-Cenário: processo cai durante a análise
-  Dado 20 de 50 partidas analisadas
-  Quando o processo reinicia
-  Então a análise continua pelas 30 restantes
+Scenario: the process stops during analysis
+  Given 20 of 50 games analyzed
+  When the process restarts
+  Then analysis continues with the remaining 30
 ```
 
-## Requisitos não funcionais
+## Non-functional requirements
 
-- **Resiliência:** tarefas retomáveis; tempo limite em toda chamada externa.
-- **Lichess:** uma requisição por vez; esperar ao receber 429.
-- **Segurança:** validar toda entrada; segredos só em variáveis de ambiente; texto de PGN (nomes, comentários) é dado não confiável e não vai para o prompt.
-- **Grafo:** a IA não executa Cypher de escrita; consultas do chat usam usuário somente leitura.
-- **Observabilidade:** logs estruturados com id da tarefa, tokens, custo e latência.
-- **Acessibilidade:** teclado em todo o fluxo, contraste WCAG AA, erro nunca indicado só por cor.
-- **Licenças:** Stockfish é GPLv3. Rodar como processo separado, sem versionar o binário, e revisar a licença antes de distribuir. Evitar `chessground` (GPL-3.0); usar `react-chessboard` (MIT). Conferir a licença do `chess.js` ao instalar.
+- **Resilience:** jobs can resume; every external call has a timeout.
+- **Lichess:** one request at a time; wait after a 429.
+- **Security:** validate all input; secrets only in environment variables; PGN text (names, comments) is untrusted and does not go into the prompt.
+- **Graph:** the AI never runs write Cypher; chat queries use a read-only user.
+- **Observability:** structured logs with job id, tokens, cost and latency.
+- **Accessibility:** keyboard support in the whole flow, WCAG AA contrast, errors never shown by color alone.
+- **Licenses:** Stockfish is GPLv3. Run it as a separate process, do not commit the binary, and review the license before distributing. Avoid `chessground` (GPL-3.0); use `react-chessboard` (MIT). Check the `chess.js` license when installing.

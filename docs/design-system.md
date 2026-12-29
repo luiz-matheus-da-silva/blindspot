@@ -1,49 +1,47 @@
 # Design system
 
-Usado a partir da versão 3.
+Used from version 3 on.
 
-## Design system
+**Direction:** a tournament player's analysis notebook. Calm, dense and readable.
+**Signature element:** the **game tape**, a strip with one mark per move, where mistakes stand out and link to the position.
 
-**Direção:** caderno de análise de um jogador de torneio. Calmo, denso e legível.
-**Elemento próprio:** a **fita da partida**, uma faixa com um traço por lance, em que os erros aparecem marcados e levam à posição.
+## Colors
 
-### Cores
-
-| Token | Claro | Escuro | Uso |
+| Token | Light | Dark | Use |
 |---|---|---|---|
-| `--paper` | `#F6F3EA` | `#171A18` | fundo |
-| `--sheet` | `#FFFDF7` | `#20241F` | cartões |
-| `--ink` | `#1F241F` | `#ECE8DC` | texto |
-| `--pencil` | `#5C645C` | `#A5ADA3` | texto secundário |
-| `--felt` | `#2F6B4F` | `#6FBF97` | ação principal |
-| `--inaccuracy` | `#8A6100` | `#E0B04A` | imprecisão |
-| `--mistake` | `#A84B12` | `#EC8A4F` | erro grave |
-| `--blunder` | `#A32B2B` | `#F07470` | capivara |
-| `--square-light` | `#E9E2CF` | `#B9B29E` | casa clara |
-| `--square-dark` | `#8A9A7B` | `#5F6E55` | casa escura |
+| `--paper` | `#F6F3EA` | `#171A18` | background |
+| `--sheet` | `#FFFDF7` | `#20241F` | cards |
+| `--ink` | `#1F241F` | `#ECE8DC` | text |
+| `--pencil` | `#5C645C` | `#A5ADA3` | secondary text |
+| `--felt` | `#2F6B4F` | `#6FBF97` | main action |
+| `--inaccuracy` | `#8A6100` | `#E0B04A` | inaccuracy |
+| `--mistake` | `#A84B12` | `#EC8A4F` | mistake |
+| `--blunder` | `#A32B2B` | `#F07470` | blunder |
+| `--square-light` | `#E9E2CF` | `#B9B29E` | light square |
+| `--square-dark` | `#8A9A7B` | `#5F6E55` | dark square |
 
-Conferir o contraste de cada par antes de usar.
+Check the contrast of each pair before using it.
 
-Cada severidade tem também um símbolo: `?!` imprecisão, `?` erro grave, `??` capivara.
+Each severity also has a symbol: `?!` inaccuracy, `?` mistake, `??` blunder.
 
-### Tipografia e espaço
+## Typography and spacing
 
-- **Texto:** Source Sans 3. **Lances e FEN:** JetBrains Mono.
-- **Escala:** 12, 14, 16, 20, 25, 31 px.
-- **Espaço:** base de 4 px (4, 8, 12, 16, 24, 32).
-- **Raio:** 4 px controles, 8 px cartões.
-- **Profundidade:** somente bordas finas, sem sombras.
-- **Movimento:** até 200 ms; respeitar `prefers-reduced-motion`.
+- **Text:** Source Sans 3. **Moves and FEN:** JetBrains Mono.
+- **Scale:** 12, 14, 16, 20, 25, 31 px.
+- **Spacing:** 4 px base (4, 8, 12, 16, 24, 32).
+- **Radius:** 4 px controls, 8 px cards.
+- **Depth:** thin borders only, no shadows.
+- **Motion:** up to 200 ms; respect `prefers-reduced-motion`.
 
-### Componentes
+## Components
 
 `Board`, `GameTape`, `MoveList`, `SeverityBadge`, `BlindSpotCard`, `ExplanationPanel`, `PuzzlePlayer`, `JobProgress`, `EmptyState`.
 
-Todos precisam de estados: carregando, vazio, erro e foco de teclado.
+All need these states: loading, empty, error and keyboard focus.
 
-### Telas
+## Screens
 
-1. **Início:** o ponto cego principal e o botão "Treinar".
-2. **Partida:** tabuleiro, fita, lances e explicação.
-3. **Treino:** um puzzle por vez.
-4. **Partidas:** lista e importação.
+1. **Home:** the main blind spot and the "Train" button.
+2. **Game:** board, tape, moves and explanation.
+3. **Training:** one puzzle at a time.
+4. **Games:** list and import.

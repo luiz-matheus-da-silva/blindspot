@@ -1,30 +1,30 @@
-# 001 · Plano
+# 001 · Plan
 
-> **Status:** rascunho. Só vale depois da [spec](spec.md) aprovada.
+> **Status:** draft. Valid only after the [spec](spec.md) is approved.
 
-## Estrutura
+## Structure
 
 ```text
-apps/api/                 buildApp, composition root, /health, validação de env
-packages/domain/          vazio, com um teste de exemplo
-packages/application/     vazio
-packages/infrastructure/  vazio
-compose.yaml              PostgreSQL em 127.0.0.1
+apps/api/                 buildApp, composition root, /health, env validation
+packages/domain/          empty, with one example test
+packages/application/     empty
+packages/infrastructure/  empty
+compose.yaml              PostgreSQL on 127.0.0.1
 .github/workflows/ci.yml
 ```
 
-`apps/worker` e `apps/web` só são criados quando uma spec precisar deles.
+`apps/worker` and `apps/web` are created only when a spec needs them.
 
-## Escolhas
+## Choices
 
-| Tema | Escolha | Motivo |
+| Topic | Choice | Reason |
 |---|---|---|
-| Monorepo | workspaces do npm | já vem com o Node |
-| Testes | Vitest | rápido e com TypeScript |
-| Fronteiras | regra de lint para imports entre camadas | AC-3 automático |
-| Ambiente | schema validado na inicialização | AC-5 |
+| Monorepo | npm workspaces | comes with Node |
+| Tests | Vitest | fast and works with TypeScript |
+| Boundaries | lint rule for imports between layers | automates AC-3 |
+| Environment | schema validated at startup | AC-5 |
 
-## Riscos
+## Risks
 
-- Versões: conferir a documentação e a compatibilidade de cada biblioteca na instalação.
-- AC-7 só pode ser verificado depois de existir um repositório remoto.
+- Versions: check the documentation and compatibility of each library when installing.
+- AC-7 can only be verified after a remote repository exists.

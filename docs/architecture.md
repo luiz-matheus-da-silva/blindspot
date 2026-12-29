@@ -1,95 +1,95 @@
-# Arquitetura
+# Architecture
 
-Arquitetura alvo. Cada parte só é construída quando uma spec pedir.
+Target architecture. Each part is built only when a spec asks for it.
 
-## Arquitetura
+## Overview
 
-**Monólito modular com Clean Architecture** (ports and adapters). Um processo de API e um worker.
+**Modular monolith with Clean Architecture** (ports and adapters). One API process and one worker.
 
 ```mermaid
 flowchart LR
-  Web[React] --> API[API Fastify]
+  Web[React] --> API[Fastify API]
   API --> PG[(PostgreSQL)]
   Worker --> PG
   Worker --> Lichess
   Worker --> SF[Stockfish]
-  Worker --> LLM[Modelo de IA]
+  Worker --> LLM[AI model]
   Worker --> Neo[(Neo4j)]
   API --> Neo
 ```
 
 ```text
 apps/
-  api/        rotas, schemas, composition root
-  worker/     consome a fila
+  api/        routes, schemas, composition root
+  worker/     consumes the queue
   web/        React
 packages/
-  domain/          entidades e regras, sem bibliotecas
-  application/     um caso de uso por arquivo, ports
-  infrastructure/  banco, Stockfish, Lichess, IA
+  domain/          entities and rules, no libraries
+  application/     one use case per file, ports
+  infrastructure/  database, Stockfish, Lichess, AI
 ```
 
-| Camada | Pode importar |
+| Layer | May import |
 |---|---|
-| domain | nada |
+| domain | nothing |
 | application | domain |
 | infrastructure | application, domain |
-| api / worker | application, domain; infrastructure só no composition root |
+| api / worker | application, domain; infrastructure only in the composition root |
 
-**Stack:** TypeScript, Node 24, Fastify 5, PostgreSQL, Neo4j (versão 2), LangGraph.js (versão 2), React + Vite, Vitest, Testcontainers, Docker Compose. Conferir as versões atuais ao instalar.
+**Stack:** TypeScript, Node 24, Fastify 5, PostgreSQL, Neo4j (version 2), LangGraph.js (version 2), React + Vite, Vitest, Testcontainers, Docker Compose. Check current versions when installing.
 
-**Por que dois bancos:** o PostgreSQL guarda a verdade (partidas, tarefas, puzzles). O Neo4j é uma projeção para achar padrões e pode ser reconstruído. Ele só entra na versão 2.
+**Why two databases:** PostgreSQL holds the truth (games, jobs, puzzles). Neo4j is a projection used to find patterns and can be rebuilt. It only arrives in version 2.
 
-## Design patterns e SOLID
+## Design patterns and SOLID
 
-| Padrão | Onde | Para quê |
+| Pattern | Where | Purpose |
 |---|---|---|
-| Ports and Adapters | `ChessEngine`, `GameSource`, `Explainer` | Trocar motor, origem ou modelo sem mudar regras |
-| Strategy | Um `ThemeDetector` por tema | Adicionar tema sem alterar os outros |
-| Repository | Partidas, avaliações, puzzles | Separar regra de SQL |
-| Value Object | `Fen`, `WinChance`, `Severity` | Não existir valor inválido |
-| Pipeline | importar → avaliar → classificar → explicar | Cada etapa testável e retomável |
-| Fila no banco (`SKIP LOCKED`) | Tarefas | Evitar infraestrutura extra |
-| Decorator | Cache e orçamento em volta do `Explainer` | Não misturar com a lógica de explicar |
+| Ports and Adapters | `ChessEngine`, `GameSource`, `Explainer` | Swap engine, source or model without changing rules |
+| Strategy | One `ThemeDetector` per theme | Add a theme without changing the others |
+| Repository | Games, evaluations, puzzles | Keep rules apart from SQL |
+| Value Object | `Fen`, `WinChance`, `Severity` | Invalid values cannot exist |
+| Pipeline | import → evaluate → classify → explain | Each step is testable and resumable |
+| Database queue (`SKIP LOCKED`) | Jobs | Avoid extra infrastructure |
+| Decorator | Cache and budget around `Explainer` | Keep them out of the explanation logic |
 
-| SOLID | Aplicação |
+| SOLID | Application |
 |---|---|
-| S | Um caso de uso por arquivo |
-| O | Novo tema = novo detector |
-| L | Motor falso e real passam nos mesmos testes |
-| I | Ports pequenos, nomeados pela necessidade |
-| D | Casos de uso não conhecem Fastify nem banco |
+| S | One use case per file |
+| O | New theme = new detector |
+| L | Fake and real engine pass the same tests |
+| I | Small ports named by need |
+| D | Use cases do not know Fastify or the database |
 
-**Não usar agora:** microsserviços, CQRS, event sourcing, container de DI.
+**Not for now:** microservices, CQRS, event sourcing, DI container.
 
-## Dados e API
+## Data and API
 
-**PostgreSQL:** `games` (único: origem + id externo), `moves`, `evaluations` (único: fen + motor + profundidade), `mistakes`, `explanations`, `puzzles`, `puzzle_attempts`, `jobs`.
+**PostgreSQL:** `games` (unique: source + external id), `moves`, `evaluations` (unique: fen + engine + depth), `mistakes`, `explanations`, `puzzles`, `puzzle_attempts`, `jobs`.
 
 **Neo4j:** `(:Game)-[:HAS]->(:Mistake)-[:AT]->(:Position)`, `(:Mistake)-[:ABOUT]->(:Theme)`, `(:Game)-[:PLAYED]->(:Opening)`.
 
-| Método | Rota | Resultado |
+| Method | Route | Result |
 |---|---|---|
-| POST | `/imports` | 202 com a tarefa criada |
-| GET | `/jobs/:id` | progresso |
-| GET | `/games` | lista paginada |
-| GET | `/games/:id` | lances, avaliações e erros |
-| GET | `/blind-spots` | temas repetidos com exemplos |
-| GET | `/puzzles/next` | próximo puzzle |
-| POST | `/puzzles/:id/attempts` | resultado e próxima data |
-| POST | `/chat` | pergunta sobre seus dados (versão 3) |
+| POST | `/imports` | 202 with the created job |
+| GET | `/jobs/:id` | progress |
+| GET | `/games` | paginated list |
+| GET | `/games/:id` | moves, evaluations and mistakes |
+| GET | `/blind-spots` | repeated themes with examples |
+| GET | `/puzzles/next` | next puzzle |
+| POST | `/puzzles/:id/attempts` | result and next date |
+| POST | `/chat` | question about your data (version 3) |
 
-Erros em formato `application/problem+json`.
+Errors use `application/problem+json`.
 
-## Testes e avaliação
+## Tests and evaluation
 
-| Nível | Cobre |
+| Level | Covers |
 |---|---|
-| Unitário | severidade, detectores, validador, repetição espaçada |
-| Contrato | motor falso e Stockfish real |
-| Integração | PostgreSQL e Neo4j com Testcontainers |
-| HTTP | schemas e erros com `app.inject()` |
-| E2E | importar, ver erro, resolver puzzle (Playwright) |
-| Avaliação de IA | 50 casos revisados, rodados a cada mudança de prompt |
+| Unit | severity, detectors, validator, spaced repetition |
+| Contract | fake engine and real Stockfish |
+| Integration | PostgreSQL and Neo4j with Testcontainers |
+| HTTP | schemas and errors with `app.inject()` |
+| E2E | import, see a mistake, solve a puzzle (Playwright) |
+| AI evaluation | 50 reviewed cases, run on every prompt change |
 
-Testes automáticos usam um modelo de IA falso, sem custo.
+Automated tests use a fake AI model, at no cost.

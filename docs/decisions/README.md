@@ -1,11 +1,11 @@
-# Decisões
+# Decisions
 
-Um arquivo por decisão, `NNNN-titulo.md`:
+One file per decision, `NNNN-title.md`:
 
 ```text
-# Título
-Data · Status
-## Contexto
-## Decisão
-## Consequências
+# Title
+Date · Status
+## Context
+## Decision
+## Consequences
 ```

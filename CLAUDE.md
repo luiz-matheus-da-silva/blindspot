@@ -1,8 +1,9 @@
 # BlindSpot
 
-Desenvolvimento orientado a especificações. Antes de qualquer tarefa, leia `specs/constitution.md` e a spec ativa.
+Spec-driven development. Before any task, read `specs/constitution.md` and the active spec.
 
-- Ordem: `spec.md` → `plan.md` → `tasks.md` → testes → código. Peça aprovação entre as etapas.
-- Spec ativa: `specs/001-foundation/` (rascunho).
-- Se o código precisar divergir da spec, atualize a spec primeiro e peça aprovação.
-- Commits sem linha `Co-Authored-By`.
+- Order: `spec.md` → `plan.md` → `tasks.md` → tests → code. Ask for approval between steps.
+- Active spec: `specs/001-foundation/` (draft).
+- If the code must differ from the spec, update the spec first and ask for approval.
+- Everything in the repository is written in English.
+- Commits have no `Co-Authored-By` line.

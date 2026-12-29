@@ -1,19 +1,19 @@
-# Constituição
+# Constitution
 
-Princípios que valem para toda spec, plano e código. Mudar um deles exige um registro em `docs/decisions/`.
+Principles for every spec, plan and line of code. Changing one requires a record in `docs/decisions/`.
 
-1. **Spec antes do código.** Sem `spec.md` aprovada não há implementação.
-2. **O motor calcula, a IA explica.** Nenhum lance ou avaliação vem do modelo de linguagem.
-3. **Testes primeiro.** Todo critério de aceite tem um teste ou uma verificação manual descrita.
-4. **Dependências apontam para dentro.** `domain` não importa nada; `application` importa só `domain`.
-5. **Simples primeiro.** Padrão, biblioteca ou serviço novo só com um requisito que o justifique.
-6. **Entrada externa não é confiável.** PGN, respostas de API e saída do modelo são validados.
-7. **Segredos fora do Git.** Só `.env.example` é versionado, sem valores reais.
-8. **Sem custo escondido.** Testes automáticos não chamam modelos pagos; toda chamada de IA tem orçamento.
-9. **Honestidade.** Métricas publicadas são medidas; o que não foi verificado é dito.
+1. **Spec before code.** No implementation without an approved `spec.md`.
+2. **The engine calculates, the AI explains.** No move or evaluation comes from the language model.
+3. **Tests first.** Every acceptance criterion has a test or a described manual check.
+4. **Dependencies point inward.** `domain` imports nothing; `application` imports only `domain`.
+5. **Simple first.** A new pattern, library or service needs a requirement that justifies it.
+6. **External input is not trusted.** PGN, API responses and model output are validated.
+7. **No secrets in Git.** Only `.env.example` is versioned, without real values.
+8. **No hidden cost.** Automated tests never call paid models; every AI call has a budget.
+9. **Honesty.** Published metrics are measured; what was not verified is stated.
 
-## Convenções
+## Conventions
 
-- Identificadores, código e mensagens de commit em inglês; documentos em português.
-- Um commit por tarefa, sem linha `Co-Authored-By`.
-- Uma branch por spec a partir da 001: `spec/NNN-nome`.
+- Code, documents and commit messages are in English.
+- One commit per task, without a `Co-Authored-By` line.
+- One branch per spec, starting with 001: `spec/NNN-name`.
