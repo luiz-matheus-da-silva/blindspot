@@ -14,7 +14,7 @@ An AI chess coach that finds **the mistakes you keep repeating** and turns each 
 
 ## Planned stack
 
-TypeScript · Node 24 · Fastify · PostgreSQL · Neo4j · LangGraph.js · React
+TypeScript · Node 24 · Fastify · PostgreSQL · Neo4j · LangGraph.js · React · shadcn/ui
 
 ## Spec-driven development
 

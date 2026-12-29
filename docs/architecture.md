@@ -36,7 +36,7 @@ packages/
 | infrastructure | application, domain |
 | api / worker | application, domain; infrastructure only in the composition root |
 
-**Stack:** TypeScript, Node 24, Fastify 5, PostgreSQL, Neo4j (version 2), LangGraph.js (version 2), React + Vite, Vitest, Testcontainers, Docker Compose. Check current versions when installing.
+**Stack:** TypeScript, Node 24, Fastify 5, PostgreSQL, Neo4j (version 2), LangGraph.js (version 2), React + Vite, Tailwind CSS, shadcn/ui, Vitest, Testcontainers, Docker Compose. Check current versions when installing.
 
 **Why two databases:** PostgreSQL holds the truth (games, jobs, puzzles). Neo4j is a projection used to find patterns and can be rebuilt. It only arrives in version 2.
 

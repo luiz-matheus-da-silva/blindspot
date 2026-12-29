@@ -6,4 +6,5 @@ Spec-driven development. Before any task, read `specs/constitution.md` and the a
 - Active spec: `specs/001-foundation/` (draft).
 - If the code must differ from the spec, update the spec first and ask for approval.
 - Everything in the repository is written in English.
+- Front end: shadcn/ui only, with our tokens. See `docs/design-system.md`.
 - Commits have no `Co-Authored-By` line.
