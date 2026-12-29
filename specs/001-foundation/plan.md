@@ -1,6 +1,6 @@
 # 001 · Plan
 
-> **Status:** draft. Valid only after the [spec](spec.md) is approved.
+> **Status:** approved on 2026-12-29.
 
 ## Structure
 
@@ -19,7 +19,7 @@ compose.yaml              PostgreSQL on 127.0.0.1
 
 | Topic | Choice | Reason |
 |---|---|---|
-| Monorepo | npm workspaces | comes with Node |
+| Monorepo | pnpm workspaces | strict dependencies between packages |
 | Tests | Vitest | fast and works with TypeScript |
 | Boundaries | lint rule for imports between layers | automates AC-3 |
 | Environment | schema validated at startup | AC-5 |
@@ -27,4 +27,5 @@ compose.yaml              PostgreSQL on 127.0.0.1
 ## Risks
 
 - Versions: check the documentation and compatibility of each library when installing.
+- TypeScript stays on 6.0: `typescript-eslint` does not support TypeScript 7 yet.
 - AC-7 can only be verified after a remote repository exists.

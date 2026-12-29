@@ -1,6 +1,6 @@
 # 001 · Foundation
 
-> **Status:** draft, waiting for approval. Card: PC-02.
+> **Status:** approved on 2026-12-29. Card: PC-02.
 
 ## Problem
 
@@ -26,7 +26,7 @@ Anyone who clones the repository installs the dependencies and runs all checks w
 
 Chess rules, Stockfish, Lichess, Neo4j, AI, web interface and business tables.
 
-## Open questions
+## Answered questions
 
-1. Package manager: `npm` (current assumption) or `pnpm`?
-2. Will the GitHub repository be public from the start? AC-7 depends on it.
+1. Package manager: `pnpm`.
+2. The GitHub repository is public from the start.
