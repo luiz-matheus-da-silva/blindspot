@@ -1,8 +1,28 @@
+# dependencies and builds
 node_modules/
 dist/
+*.tsbuildinfo
+
+# tests
 coverage/
+playwright-report/
+test-results/
+
+# secrets
 .env
 .env.*
 !.env.example
-*.log
+
+# local data and engine binaries
 engines/
+/data/
+*.dump
+.local-docs/
+.langgraph_api/
+
+# logs, editors and OS
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
