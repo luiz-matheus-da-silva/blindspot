@@ -8,4 +8,4 @@ One task at a time, one commit per task.
 - [x] **T4** Docker Compose with PostgreSQL (AC-4)
 - [x] **T5** Environment validation and `.env.example` (AC-5)
 - [x] **T6** `GET /health` with a test (AC-6)
-- [ ] **T7** CI workflow (AC-7)
+- [x] **T7** CI workflow (AC-7)
