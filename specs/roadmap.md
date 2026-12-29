@@ -6,14 +6,13 @@ Move one card at a time. It is **done** only after you check the item in "You ve
 
 ## 🔵 Doing
 
-_(empty — limit: 1 card)_
+- [ ] **PC-02** Create the monorepo, lint, tests and Docker. *You verify:* a forbidden import between layers fails.
 
 ## ⚪ To do
 
 **Version 1 — command-line analysis**
 
 - [ ] **PC-01** Approve rules and decisions D1–D5. *You verify:* nothing left open.
-- [ ] **PC-02** Create the monorepo, lint, tests and Docker. *You verify:* a forbidden import between layers fails.
 - [ ] **PC-03** Domain: `WinChance` and `Severity`. *You verify:* tests at the limits 10, 20 and 30.
 - [ ] **PC-04** Import from Lichess. *You verify:* running twice does not duplicate.
 - [ ] **PC-05** Stockfish adapter with cache. *You verify:* the second run does not recalculate.

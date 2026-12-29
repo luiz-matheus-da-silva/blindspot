@@ -4,7 +4,19 @@ An AI chess coach that finds **the mistakes you keep repeating** and turns each 
 
 > **Core rule:** Stockfish calculates, the AI only explains.
 
-**Status:** specifying the foundation. There is no code yet.
+**Status:** foundation in place (spec 001). No chess features yet.
+
+## Getting started
+
+You need Node 24, pnpm (`corepack enable`) and Docker.
+
+```bash
+pnpm install
+cp .env.example .env        # then choose a password
+docker compose up -d --wait
+pnpm check                  # types, lint and tests
+pnpm start                  # http://127.0.0.1:3000/health
+```
 
 ## Versions
 
