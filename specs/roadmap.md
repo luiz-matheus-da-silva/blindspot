@@ -6,7 +6,8 @@ Move one card at a time. It is **done** only after you check the item in "You ve
 
 ## 🔵 Doing
 
-- [ ] **PC-02** Create the monorepo, lint, tests and Docker. *You verify:* a forbidden import between layers fails.
+_(empty — limit: 1 card)_
+
 
 ## ⚪ To do
 
@@ -40,7 +41,8 @@ Move one card at a time. It is **done** only after you check the item in "You ve
 
 ## 🟢 Done
 
-_(empty)_
+- [x] **PC-02** Create the monorepo, lint, tests and Docker ([spec 001](001-foundation/spec.md)).
+
 
 ## Before publishing
 

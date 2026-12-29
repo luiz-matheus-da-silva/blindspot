@@ -4,7 +4,7 @@ An AI chess coach that finds **the mistakes you keep repeating** and turns each 
 
 > **Core rule:** Stockfish calculates, the AI only explains.
 
-**Status:** foundation in place (spec 001). No chess features yet.
+**Status:** foundation done (spec 001). Specifying the first chess rule (spec 002).
 
 ## Getting started
 
@@ -47,6 +47,7 @@ Each step needs approval before the next one starts. The rules are in the [const
 | [Product](specs/product.md) | Goal, scope, rules and scenarios |
 | [Roadmap](specs/roadmap.md) | Kanban |
 | [001 · Foundation](specs/001-foundation/spec.md) | First spec |
+| [002 · Severity](specs/002-severity/spec.md) | Win chance and mistake severity |
 | [Architecture](docs/architecture.md) | Layers, patterns, data and tests |
 | [Design system](docs/design-system.md) | Colors, typography and components |
 | [Decisions](docs/decisions/README.md) | What was chosen and why |
