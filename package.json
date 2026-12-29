@@ -11,7 +11,8 @@
     "typecheck": "tsc -p tsconfig.json",
     "lint": "eslint .",
     "test": "vitest run",
-    "check": "tsc -p tsconfig.json && eslint . && vitest run"
+    "check": "tsc -p tsconfig.json && eslint . && vitest run",
+    "start": "node --env-file-if-exists=.env apps/api/src/main.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
