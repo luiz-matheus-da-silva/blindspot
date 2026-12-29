@@ -8,10 +8,17 @@
     "node": ">=24.10.0"
   },
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "check": "tsc -p tsconfig.json && eslint . && vitest run"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/node": "^24.19.5",
-    "typescript": "~6.0.3"
+    "eslint": "^10.17.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
   }
 }
